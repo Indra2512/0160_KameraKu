@@ -5,3 +5,9 @@ data class ApiResponse<T>(
     val message: String? = null,
     val data: T? = null
 )
+
+data class RegisterRequest(
+    val name: String,
+    val email: String,
+    val password: String
+)
