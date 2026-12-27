@@ -16,3 +16,9 @@ data class LoginRequest(
     val email: String,
     val password: String
 )
+
+data class AdminDto(
+    val id: Long,
+    val name: String,
+    val email: String
+)
