@@ -22,3 +22,8 @@ data class AdminDto(
     val name: String,
     val email: String
 )
+
+data class LoginData(
+    val token: String,
+    val admin: AdminDto
+)
