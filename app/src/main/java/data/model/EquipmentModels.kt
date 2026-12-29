@@ -38,3 +38,9 @@ data class CreateUnitRequest(
     val status: String = "AVAILABLE",
     @SerializedName("condition_note") val conditionNote: String? = null
 )
+
+data class UpdateUnitRequest(
+    @SerializedName("unit_code") val unitCode: String,
+    val status: String,
+    @SerializedName("condition_note") val conditionNote: String? = null
+)
