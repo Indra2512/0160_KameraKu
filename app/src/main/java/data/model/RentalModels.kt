@@ -22,3 +22,12 @@ data class RentalDto(
     val notes: String? = null,
     val items: List<RentalItemDto> = emptyList()
 )
+
+data class CreateRentalRequest(
+    @SerializedName("customer_name") val customerName: String,
+    @SerializedName("customer_phone") val customerPhone: String? = null,
+    @SerializedName("start_date") val startDate: String,
+    @SerializedName("end_date") val endDate: String,
+    val notes: String? = null,
+    @SerializedName("unit_ids") val unitIds: List<Long>
+)
