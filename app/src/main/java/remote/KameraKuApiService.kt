@@ -5,10 +5,12 @@ import data.model.AdminDto
 import data.model.ApiResponse
 import data.model.EquipmentDto
 import data.model.EquipmentRequest
+import data.model.EquipmentUnitDto
 import data.model.LoginData
 import data.model.LoginRequest
 import data.model.RegisterRequest
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
@@ -42,6 +44,16 @@ interface KameraKuApiService {
         @Path("id") id: Long,
         @Body body: EquipmentRequest
     ): ApiResponse<EquipmentDto>
+
+    @DELETE("equipments/{id}")
+    suspend fun deleteEquipment(@Path("id") id: Long): ApiResponse<EquipmentDto>
+
+    @GET("equipments/units?list")
+    suspend fun getUnits(
+        @Query("search") search: String? = null,
+        @Query("status") status: String? = null,
+        @Query("equipment_id") equipmentId: Long? = null
+    ): ApiResponse<List<EquipmentUnitDto>>
 
     
 
