@@ -3,6 +3,7 @@ package remote
 import android.R
 import data.model.AdminDto
 import data.model.ApiResponse
+import data.model.CreateRentalRequest
 import data.model.CreateUnitRequest
 import data.model.EquipmentDto
 import data.model.EquipmentRequest
@@ -11,10 +12,12 @@ import data.model.LoginData
 import data.model.LoginRequest
 import data.model.RegisterRequest
 import data.model.RentalDto
+import data.model.ReturnRentalRequest
 import data.model.UpdateUnitRequest
 import retrofit2.http.Body
 import retrofit2.http.DELETE
 import retrofit2.http.GET
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Path
@@ -76,4 +79,15 @@ interface KameraKuApiService {
         @Query("status") status: String? = null
     ): ApiResponse<List<RentalDto>>
 
+    @POST("rentals")
+    suspend fun createRental(@Body body: CreateRentalRequest): ApiResponse<RentalDto>
+
+    @PATCH("rentals/{id}/return")
+    suspend fun returnRental(
+        @Path("id") id: Long,
+        @Body body: ReturnRentalRequest
+    ): ApiResponse<RentalDto>
+
+    @DELETE("rentals/{id}")
+    suspend fun deleteRental(@Path("id") id: Long): ApiResponse<RentalDto>
 }
