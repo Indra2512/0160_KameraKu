@@ -15,3 +15,10 @@ data class  EquipmentDto(
     @SerializedName("maintenance_units") val maintenanceUnits: Int = 0,
     val units: List<EquipmentUnitDto> = emptyList()
 )
+
+data class EquipmentRequest(
+    val name: String,
+    val category: String,
+    val brand: String? = null,
+    val description: String? = null
+)
