@@ -31,3 +31,9 @@ data class CreateRentalRequest(
     val notes: String? = null,
     @SerializedName("unit_ids") val unitIds: List<Long>
 )
+
+data class ReturnItemRequest(
+    @SerializedName("unit_id") val unitId: Long,
+    @SerializedName("return_condition") val returnCondition: String = "GOOD",
+    @SerializedName("return_note") val returnNote: String? = null
+)
