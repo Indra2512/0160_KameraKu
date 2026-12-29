@@ -37,3 +37,9 @@ data class ReturnItemRequest(
     @SerializedName("return_condition") val returnCondition: String = "GOOD",
     @SerializedName("return_note") val returnNote: String? = null
 )
+
+data class ReturnRentalRequest(
+    @SerializedName("actual_return_date") val actualReturnDate: String? = null,
+    val items: List<ReturnItemRequest>,
+    val notes: String? = null
+)
