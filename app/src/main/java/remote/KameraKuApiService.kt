@@ -4,12 +4,15 @@ import android.R
 import data.model.AdminDto
 import data.model.ApiResponse
 import data.model.EquipmentDto
+import data.model.EquipmentRequest
 import data.model.LoginData
 import data.model.LoginRequest
 import data.model.RegisterRequest
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
+import retrofit2.http.PUT
+import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface KameraKuApiService {
@@ -27,5 +30,19 @@ interface KameraKuApiService {
         @Query("search") search: String? = null,
         @Query("category") category: String? = null
     ): ApiResponse<List<EquipmentDto>>
+
+    @GET("equipments/{id}")
+    suspend fun getEquipmentById(@Path("id") id: Long): ApiResponse<EquipmentDto>
+
+    @POST("equipments")
+    suspend fun createEquipment(@Body body: EquipmentRequest): ApiResponse<EquipmentDto>
+
+    @PUT("equipments/{id}")
+    suspend fun updateEquipment(
+        @Path("id") id: Long,
+        @Body body: EquipmentRequest
+    ): ApiResponse<EquipmentDto>
+
+    
 
 }
