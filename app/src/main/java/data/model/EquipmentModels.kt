@@ -22,3 +22,13 @@ data class EquipmentRequest(
     val brand: String? = null,
     val description: String? = null
 )
+
+data class EquipmentUnitDto(
+    val id: Long,
+    @SerializedName("equipment_id") val equipmentId: Long,
+    @SerializedName("unit_code") val unitCode: String,
+    val status: String,
+    @SerializedName("condition_note") val conditionNote: String? = null,
+    @SerializedName("equipment_name") val equipmentName: String? = null
+)
+
