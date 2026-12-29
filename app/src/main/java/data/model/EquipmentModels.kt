@@ -32,3 +32,9 @@ data class EquipmentUnitDto(
     @SerializedName("equipment_name") val equipmentName: String? = null
 )
 
+data class CreateUnitRequest(
+    @SerializedName("equipment_id") val equipmentId: Long,
+    @SerializedName("unit_code") val unitCode: String,
+    val status: String = "AVAILABLE",
+    @SerializedName("condition_note") val conditionNote: String? = null
+)
