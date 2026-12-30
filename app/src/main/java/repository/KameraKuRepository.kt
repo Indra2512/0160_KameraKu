@@ -1,6 +1,7 @@
 package repository
 
 import data.local.TokenStorage
+import data.model.RegisterRequest
 import org.json.JSONObject
 import remote.KameraKuApiService
 import retrofit2.HttpException
@@ -22,4 +23,12 @@ class KameraKuRepository(
         return e.message ?: "Terjadi kesalahan jaringan"
     }
 
+    fun hasSavedToken(): Boolean = !tokenStorage.getToken().isNullOrBlank()
+
+    suspend fun register(name: String, email: String, password: String): Result<String> =
+        runCatching {
+            val res = api.register(RegisterRequest(name, email, password))
+            if (!res.success) error(res.message ?: "Registrasi gagal")
+            res.message ?: "Registrasi admin berhasil"
+        }.recoverCatching { throw Exception(parseError(it)) }
 }
