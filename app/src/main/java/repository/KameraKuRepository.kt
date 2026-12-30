@@ -59,4 +59,9 @@ class KameraKuRepository(
             api.createEquipment(req).data ?: error("gagal menambah alat")
         }.recoverCatching { throw Exception(parseError(it)) }
 
+    suspend fun updateEquipment(id: Long, req: EquipmentRequest): Result<EquipmentDto> =
+        runCatching {
+            api.updateEquipment(id, req).data ?: error("gagal mengubah alat")
+        }.recoverCatching { throw Exception(parseError(it)) }
+
 }
