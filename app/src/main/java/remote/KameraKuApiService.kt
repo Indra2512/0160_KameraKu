@@ -34,7 +34,7 @@ interface KameraKuApiService {
     suspend fun logout(): ApiResponse<Any>
 
     @GET("equipments")
-    suspend fun getEqupments(
+    suspend fun getEquipments(
         @Query("search") search: String? = null,
         @Query("category") category: String? = null
     ): ApiResponse<List<EquipmentDto>>
