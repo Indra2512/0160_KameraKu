@@ -42,4 +42,9 @@ class KameraKuRepository(
             data.admin
         }.recoverCatching { throw Exception(parseError(it)) }
 
+    suspend fun logout() {
+        runCatching { api.logout() }
+        tokenStorage.clearToken()
+    }
+
 }
