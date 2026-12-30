@@ -64,4 +64,10 @@ class KameraKuRepository(
             api.updateEquipment(id, req).data ?: error("gagal mengubah alat")
         }.recoverCatching { throw Exception(parseError(it)) }
 
+    suspend fun deleteEquipment(id: Long): Result<Unit> =
+        runCatching {
+            val res = api.deleteEquipment(id)
+            if (!res.success) error(res.message ?: "gagal menghapus alat")
+        }.recoverCatching { throw Exception(parseError(it)) }
+
 }
