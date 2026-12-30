@@ -1,6 +1,8 @@
 package repository
 
 import data.local.TokenStorage
+import data.model.AdminDto
+import data.model.LoginRequest
 import data.model.RegisterRequest
 import org.json.JSONObject
 import remote.KameraKuApiService
@@ -31,4 +33,13 @@ class KameraKuRepository(
             if (!res.success) error(res.message ?: "Registrasi gagal")
             res.message ?: "Registrasi admin berhasil"
         }.recoverCatching { throw Exception(parseError(it)) }
+
+    suspend fun  login(email: String, password: String): Result<AdminDto> =
+        runCatching {
+            val res = api.login(LoginRequest(email, password))
+            val data = res.data ?: error(res.message ?: "Login gagal")
+            tokenStorage.saveToken(data.token)
+            data.admin
+        }.recoverCatching { throw Exception(parseError(it)) }
+
 }
