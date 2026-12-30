@@ -4,6 +4,7 @@ import data.local.TokenStorage
 import data.model.AdminDto
 import data.model.EquipmentDto
 import data.model.EquipmentRequest
+import data.model.EquipmentUnitDto
 import data.model.LoginRequest
 import data.model.RegisterRequest
 import org.json.JSONObject
@@ -68,6 +69,14 @@ class KameraKuRepository(
         runCatching {
             val res = api.deleteEquipment(id)
             if (!res.success) error(res.message ?: "gagal menghapus alat")
+        }.recoverCatching { throw Exception(parseError(it)) }
+
+    suspend fun getUnits(status: String? = null, search: String? = null): Result<List<EquipmentUnitDto>> =
+        runCatching {
+            api.getUnits(
+                search = search?.ifBlank { null },
+                status = status?.ifBlank { null }
+            ).data ?: emptyList()
         }.recoverCatching { throw Exception(parseError(it)) }
 
 }
