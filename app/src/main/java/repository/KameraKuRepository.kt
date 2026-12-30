@@ -2,6 +2,7 @@ package repository
 
 import data.local.TokenStorage
 import data.model.AdminDto
+import data.model.EquipmentDto
 import data.model.LoginRequest
 import data.model.RegisterRequest
 import org.json.JSONObject
@@ -46,5 +47,10 @@ class KameraKuRepository(
         runCatching { api.logout() }
         tokenStorage.clearToken()
     }
+
+    suspend fun getEquipments(search: String? = null): Result<List<EquipmentDto>> =
+        runCatching<KameraKuRepository, List<EquipmentDto>> {
+            api.getEquipments(search = search?.ifBlank { null }).data ?: emptyList()
+        }.recoverCatching { throw Exception(parseError(it)) }
 
 }
