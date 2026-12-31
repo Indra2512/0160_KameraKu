@@ -47,3 +47,16 @@ class EquipmentViewModel(private val repo: KameraKuRepository) : ViewModel() {
         }
     }
 
+    fun deleteEquipment(id: Long) {
+        viewModelScope.launch {
+            repo.deleteEquipment(id)
+                .onSuccess {
+                    _feedback.value = "Alat dihapus"
+                    loadEquipments()
+                }
+                .onFailure { _feedback.value = it.message }
+        }
+    }
+
+    
+
