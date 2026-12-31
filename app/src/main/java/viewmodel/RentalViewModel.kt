@@ -26,3 +26,10 @@ class RentalViewModel(private val repo: KameraKuRepository) : ViewModel() {
                 .onFailure { _feedback.value = it.message }
         }
     }
+
+    fun loadAvailableUnits() {
+        viewModelScope.launch {
+            repo.getUnits(status = "AVAILABLE")
+                .onSuccess { _availableUnits.value = it }
+        }
+    }
