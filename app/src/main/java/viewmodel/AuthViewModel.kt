@@ -47,3 +47,10 @@ class AuthViewModel(private val repo: KameraKuRepository) : ViewModel() {
         }
     }
 
+    fun logout() {
+        viewModelScope.launch {
+            repo.logout()
+            _uiState.value = AuthUiState(isAuthenticated = false)
+        }
+    }
+
