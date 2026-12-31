@@ -33,3 +33,17 @@ class EquipmentViewModel(private val repo: KameraKuRepository) : ViewModel() {
         }
     }
 
+    fun saveEquipment(id: Long?, name: String, category: String, brand: String, desc: String, onDone: () -> Unit) {
+        viewModelScope.launch {
+            _isLoading.value = true
+            val req = EquipmentRequest(name, category, brand.ifBlank { null }, desc.ifBlank { null })
+            val res = if (id == null) repo.createEquipment(req) else repo.updateEquipment(id, req)
+            res.onSuccess {
+                _feedback.value = if (id == null) "Alat ditambahkan" else "Alat diperbarui"
+                loadEquipments()
+                onDone()
+            }.onFailure { _feedback.value = it.message }
+            _isLoading.value = false
+        }
+    }
+
