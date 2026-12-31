@@ -34,5 +34,16 @@ class AuthViewModel(private val repo: KameraKuRepository) : ViewModel() {
         }
     }
 
-    
+    fun register(name: String, email: String, password: String) {
+        viewModelScope.launch {
+            _uiState.value = AuthUiState(isLoading = true)
+            repo.register(name, email, password)
+                .onSuccess { msg ->
+                    _uiState.value = AuthUiState(message = msg)
+                }
+                .onFailure { e ->
+                    _uiState.value = AuthUiState(error = e.message)
+                }
+        }
+    }
 
