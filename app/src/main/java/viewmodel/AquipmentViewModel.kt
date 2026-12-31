@@ -68,3 +68,14 @@ class EquipmentViewModel(private val repo: KameraKuRepository) : ViewModel() {
         }
     }
 
+    fun addUnit(equipmentId: Long, unitCode: String, status: String, note: String) {
+        viewModelScope.launch {
+            repo.createUnit(CreateUnitRequest(equipmentId, unitCode, status, note.ifBlank { null }))
+                .onSuccess {
+                    _feedback.value = "Unit ditambahkan"
+                    loadUnits()
+                }
+                .onFailure { _feedback.value = it.message }
+        }
+    }
+
