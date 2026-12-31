@@ -5,6 +5,8 @@ import androidx.lifecycle.viewModelScope
 import data.model.CreateRentalRequest
 import data.model.EquipmentUnitDto
 import data.model.RentalDto
+import data.model.ReturnItemRequest
+import data.model.ReturnRentalRequest
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -61,5 +63,23 @@ class RentalViewModel(private val repo: KameraKuRepository) : ViewModel() {
             }.onFailure {
                 _feedback.value = it.message // termasuk pesan 409 anti-double-booking
             }
+        }
+    }
+
+    fun returnRental(rental: RentalDto, returnCondition: String = "GOOD", returnNote: String = "") {
+        viewModelScope.launch {
+            val items = rental.items.map {
+                ReturnItemRequest(
+                    unitId = it.unitId,
+                    returnCondition = returnCondition,
+                    returnNote = returnNote.ifBlank { null }
+                )
+            }
+            repo.returnRental(rental.id, ReturnRentalRequest(items = items))
+                .onSuccess {
+                    _feedback.value = "Pengembalian diproses"
+                    loadRentals()
+                }
+                .onFailure { _feedback.value = it.message }
         }
     }
