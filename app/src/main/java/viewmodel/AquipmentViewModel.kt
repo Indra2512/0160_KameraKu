@@ -2,9 +2,11 @@ package viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import data.model.CreateUnitRequest
 import data.model.EquipmentDto
 import data.model.EquipmentRequest
 import data.model.EquipmentUnitDto
+import data.model.UpdateUnitRequest
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -78,4 +80,21 @@ class EquipmentViewModel(private val repo: KameraKuRepository) : ViewModel() {
                 .onFailure { _feedback.value = it.message }
         }
     }
+
+    fun updateUnit(unit: EquipmentUnitDto, status: String, note: String) {
+        viewModelScope.launch {
+            repo.updateUnit(unit.id, UpdateUnitRequest(unit.unitCode, status, note.ifBlank { null })
+            )
+                .onSuccess {
+                    _feedback.value = "Status unit diperbarui"
+                    loadUnits()
+                }
+                .onFailure { _feedback.value = it.message }
+        }
+    }
+
+    fun clearFeedback() {
+        _feedback.value = null
+    }
+}
 
