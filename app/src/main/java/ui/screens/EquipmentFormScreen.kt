@@ -31,5 +31,15 @@ fun EquipmentFormScreen(
     var brand by remember { mutableStateOf(initial?.brand ?: "") }
     var desc by remember { mutableStateOf(initial?.description ?: "") }
 
-
+    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(if (initial == null) "Tambah Jenis Alat" else "Edit Jenis Alat", style = MaterialTheme.typography.headlineSmall)
+        OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Nama Alat") }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = category, onValueChange = { category = it }, label = { Text("Kategori") }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = brand, onValueChange = { brand = it }, label = { Text("Brand") }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = desc, onValueChange = { desc = it }, label = { Text("Deskripsi") }, modifier = Modifier.fillMaxWidth())
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = { onSave(name.trim(), category.trim(), brand.trim(), desc.trim()) }) { Text("Simpan") }
+            OutlinedButton(onClick = onCancel) { Text("Batal") }
+        }
+    }
 }
