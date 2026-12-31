@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -47,6 +49,24 @@ fun UnitListScreen(
                 note = ""
             }
         }) { Text("Tambah Unit") }
-        
+
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(units, key = { it.id }) { unit ->
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(10.dp)) {
+                        Text("${unit.unitCode} — ${unit.equipmentName ?: ""}")
+                        Text("Status: ${unit.status} | Catatan: ${unit.conditionNote ?: "-"}")
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            TextButton(onClick = { onUpdateUnit(unit, "AVAILABLE", note.ifBlank { unit.conditionNote ?: "" }) }) {
+                                Text("Set AVAILABLE")
+                            }
+                            TextButton(onClick = { onUpdateUnit(unit, "MAINTENANCE", note.ifBlank { "Perlu perawatan" }) }) {
+                                Text("Set MAINTENANCE")
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
