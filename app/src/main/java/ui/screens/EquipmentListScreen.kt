@@ -64,6 +64,25 @@ fun EquipmentListScreen(
                 )
                 Button(onClick = { onSearch(query) }) { Text("Cari") }
             }
-            
+            Spacer(Modifier.height(10.dp))
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(equipments, key = { it.id }) { item ->
+                    Card(Modifier.fillMaxWidth()) {
+                        Column(Modifier.padding(12.dp)) {
+                            Text(
+                                "${item.name} (${item.category})",
+                                style = MaterialTheme.typography.titleMedium
+                            )
+                            Text("Brand: ${item.brand ?: "-"}")
+                            Text("Unit: ${item.availableUnits} tersedia / ${item.totalUnits} total | Maintenance: ${item.maintenanceUnits}")
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TextButton(onClick = { onEditClick(item) }) { Text("Edit") }
+                                TextButton(onClick = { onDeleteClick(item.id) }) { Text("Hapus") }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
