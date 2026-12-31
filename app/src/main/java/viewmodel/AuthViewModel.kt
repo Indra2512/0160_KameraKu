@@ -54,3 +54,8 @@ class AuthViewModel(private val repo: KameraKuRepository) : ViewModel() {
         }
     }
 
+    fun clearFeedback() {
+        _uiState.value = _uiState.value.copy(message = null, error = null)
+    }
+}
+
