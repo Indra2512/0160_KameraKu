@@ -2,6 +2,7 @@ package viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import data.model.CreateRentalRequest
 import data.model.EquipmentUnitDto
 import data.model.RentalDto
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -31,5 +32,34 @@ class RentalViewModel(private val repo: KameraKuRepository) : ViewModel() {
         viewModelScope.launch {
             repo.getUnits(status = "AVAILABLE")
                 .onSuccess { _availableUnits.value = it }
+        }
+    }
+
+    fun createRental(
+        customerName: String,
+        customerPhone: String,
+        startDate: String,
+        endDate: String,
+        notes: String,
+        unitIds: List<Long>,
+        onDone: () -> Unit
+    ) {
+        viewModelScope.launch {
+            repo.createRental(
+                CreateRentalRequest(
+                    customerName = customerName,
+                    customerPhone = customerPhone.ifBlank { null },
+                    startDate = startDate,
+                    endDate = endDate,
+                    notes = notes.ifBlank { null },
+                    unitIds = unitIds
+                )
+            ).onSuccess {
+                _feedback.value = "Penyewaan berhasil dicatat"
+                loadRentals()
+                onDone()
+            }.onFailure {
+                _feedback.value = it.message // termasuk pesan 409 anti-double-booking
+            }
         }
     }
