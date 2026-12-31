@@ -83,3 +83,8 @@ class RentalViewModel(private val repo: KameraKuRepository) : ViewModel() {
                 .onFailure { _feedback.value = it.message }
         }
     }
+
+    fun clearFeedback() {
+        _feedback.value = null
+    }
+}
