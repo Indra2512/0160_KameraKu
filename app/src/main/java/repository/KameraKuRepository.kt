@@ -2,6 +2,7 @@ package repository
 
 import data.local.TokenStorage
 import data.model.AdminDto
+import data.model.CreateRentalRequest
 import data.model.CreateUnitRequest
 import data.model.EquipmentDto
 import data.model.EquipmentRequest
@@ -98,6 +99,11 @@ class KameraKuRepository(
                 search = search?.ifBlank { null },
                 status = status?.ifBlank { null }
             ).data ?: emptyList()
+        }.recoverCatching { throw Exception(parseError(it)) }
+
+    suspend fun createRental(req: CreateRentalRequest): Result<RentalDto> =
+        runCatching {
+            api.createRental(req).data ?: error("Gagal mencatat penyewaan")
         }.recoverCatching { throw Exception(parseError(it)) }
 
 
