@@ -2,6 +2,7 @@ package repository
 
 import data.local.TokenStorage
 import data.model.AdminDto
+import data.model.CreateUnitRequest
 import data.model.EquipmentDto
 import data.model.EquipmentRequest
 import data.model.EquipmentUnitDto
@@ -78,5 +79,14 @@ class KameraKuRepository(
                 status = status?.ifBlank { null }
             ).data ?: emptyList()
         }.recoverCatching { throw Exception(parseError(it)) }
+
+    suspend fun createUnit(req: CreateUnitRequest): Result<EquipmentUnitDto> =
+        runCatching {
+            api.createUnit(req).data ?: error("gagal menambah unit")
+        }.recoverCatching { throw Exception(parseError(it)) }
+
+    
+
+
 
 }
