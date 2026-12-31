@@ -10,6 +10,7 @@ import data.model.EquipmentUnitDto
 import data.model.LoginRequest
 import data.model.RegisterRequest
 import data.model.RentalDto
+import data.model.ReturnRentalRequest
 import data.model.UpdateUnitRequest
 import org.json.JSONObject
 import remote.KameraKuApiService
@@ -104,6 +105,11 @@ class KameraKuRepository(
     suspend fun createRental(req: CreateRentalRequest): Result<RentalDto> =
         runCatching {
             api.createRental(req).data ?: error("Gagal mencatat penyewaan")
+        }.recoverCatching { throw Exception(parseError(it)) }
+
+    suspend fun returnRental(id: Long, req: ReturnRentalRequest): Result<RentalDto> =
+        runCatching {
+            api.returnRental(id, req).data ?: error("Gagal memproses pengembalian")
         }.recoverCatching { throw Exception(parseError(it)) }
 
 
