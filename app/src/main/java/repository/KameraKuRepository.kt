@@ -8,6 +8,7 @@ import data.model.EquipmentRequest
 import data.model.EquipmentUnitDto
 import data.model.LoginRequest
 import data.model.RegisterRequest
+import data.model.RentalDto
 import data.model.UpdateUnitRequest
 import org.json.JSONObject
 import remote.KameraKuApiService
@@ -91,7 +92,13 @@ class KameraKuRepository(
             api.updateUnit(id, req).data ?: error("Gagal memperbarui unit")
         }.recoverCatching { throw Exception(parseError(it)) }
 
-    
+    suspend fun getRentals(status: String? = null, search: String? = null): Result<List<RentalDto>> =
+        runCatching {
+            api.getRentals(
+                search = search?.ifBlank { null },
+                status = status?.ifBlank { null }
+            ).data ?: emptyList()
+        }.recoverCatching { throw Exception(parseError(it)) }
 
 
 
