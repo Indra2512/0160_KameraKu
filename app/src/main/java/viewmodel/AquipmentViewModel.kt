@@ -58,5 +58,13 @@ class EquipmentViewModel(private val repo: KameraKuRepository) : ViewModel() {
         }
     }
 
-    
+    fun loadUnits(status: String? = null, search: String? = null) {
+        viewModelScope.launch {
+            _isLoading.value = true
+            repo.getUnits(status, search)
+                .onSuccess { _units.value = it }
+                .onFailure { _feedback.value = it.message }
+            _isLoading.value = false
+        }
+    }
 
