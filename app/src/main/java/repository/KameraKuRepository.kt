@@ -8,6 +8,7 @@ import data.model.EquipmentRequest
 import data.model.EquipmentUnitDto
 import data.model.LoginRequest
 import data.model.RegisterRequest
+import data.model.UpdateUnitRequest
 import org.json.JSONObject
 import remote.KameraKuApiService
 import retrofit2.HttpException
@@ -83,6 +84,11 @@ class KameraKuRepository(
     suspend fun createUnit(req: CreateUnitRequest): Result<EquipmentUnitDto> =
         runCatching {
             api.createUnit(req).data ?: error("gagal menambah unit")
+        }.recoverCatching { throw Exception(parseError(it)) }
+
+    suspend fun updateUnit(id: Long, req: UpdateUnitRequest): Result<EquipmentUnitDto> =
+        runCatching {
+            api.updateUnit(id, req).data ?: error("Gagal memperbarui unit")
         }.recoverCatching { throw Exception(parseError(it)) }
 
     
