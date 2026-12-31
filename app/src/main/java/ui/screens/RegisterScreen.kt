@@ -34,6 +34,31 @@ fun RegisterScreen(
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
 
-
+    Column(
+        modifier = Modifier.fillMaxSize().padding(20.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
+        Text("Register Admin", style = MaterialTheme.typography.headlineMedium)
+        Spacer(Modifier.height(16.dp))
+        OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Nama") }, modifier = Modifier.fillMaxWidth())
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(value = email, onValueChange = { email = it }, label = { Text("Email") }, modifier = Modifier.fillMaxWidth())
+        Spacer(Modifier.height(8.dp))
+        OutlinedTextField(
+            value = password,
+            onValueChange = { password = it },
+            label = { Text("Password (min 6)") },
+            visualTransformation = PasswordVisualTransformation(),
+            modifier = Modifier.fillMaxWidth()
+        )
+        if (error != null) Text(error, color = MaterialTheme.colorScheme.error)
+        if (message != null) Text(message, color = MaterialTheme.colorScheme.primary)
+        Spacer(Modifier.height(16.dp))
+        Button(
+            onClick = { onRegister(name.trim(), email.trim(), password) },
+            enabled = !isLoading,
+            modifier = Modifier.fillMaxWidth()
+        ) { Text("Daftar") }
+        TextButton(onClick = onBackToLogin, modifier = Modifier.fillMaxWidth()) { Text("Kembali ke Login") }
     }
 }
