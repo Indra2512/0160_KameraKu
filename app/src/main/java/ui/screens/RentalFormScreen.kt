@@ -28,7 +28,7 @@ import data.model.EquipmentUnitDto
 @Composable
 fun RentalFormScreen(
     availableUnits: List<EquipmentUnitDto>,
-    onSubmmit: (customerName: String, phone: String, startDaate: String, endDate: String, notes: String, unitIds: List<Long>) -> Unit,
+    onSubmit: (customerName: String, phone: String, startDaate: String, endDate: String, notes: String, unitIds: List<Long>) -> Unit,
     onCancel: () -> Unit
 ) {
     var customerName by remember { mutableStateOf("") }
@@ -64,7 +64,7 @@ fun RentalFormScreen(
 
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onClick = {
-                onSubmmit(customerName.trim(), phone.trim(), startDate.trim(), endDate.trim(), notes.trim(), selectedIds.toList())
+                onSubmit(customerName.trim(), phone.trim(), startDate.trim(), endDate.trim(), notes.trim(), selectedIds.toList())
             }) { Text("Simpan Sewa") }
             OutlinedButton(onClick = onCancel) { Text("Batal") }
         }
