@@ -14,6 +14,7 @@ import ui.screens.EquipmentFormScreen
 import ui.screens.EquipmentListScreen
 import ui.screens.LoginScreen
 import ui.screens.RegisterScreen
+import ui.screens.UnitListScreen
 import viewmodel.AuthViewModel
 import viewmodel.EquipmentViewModel
 import viewmodel.RentalViewModel
@@ -98,6 +99,15 @@ fun KameraKuNavGraph(
                     }
                 },
                 onCancel = { navController.popBackStack() }
+            )
+        }
+        composable("units") {
+            UnitListScreen(
+                equipments = equipments,
+                units = units,
+                onAddUnit = { eqId, code, status, note -> equipmentViewModel.addUnit(eqId, code, status, note) },
+                onUpdateUnit = { unit, status, note -> equipmentViewModel.updateUnit(unit, status, note) },
+                onBack = { navController.popBackStack() }
             )
         }
     }
