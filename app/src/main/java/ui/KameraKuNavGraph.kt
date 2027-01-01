@@ -1,6 +1,14 @@
 package ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.navigation.compose.rememberNavController
+import data.model.EquipmentDto
 import viewmodel.AuthViewModel
 import viewmodel.EquipmentViewModel
 import viewmodel.RentalViewModel
@@ -10,4 +18,24 @@ fun KameraKuNavGraph(
     authViewModel: AuthViewModel,
     equipmentViewModel: EquipmentViewModel,
     rentalViewModel: RentalViewModel
-)
+) {
+    val navController = rememberNavController()
+    val authState by authViewModel.uiState.collectAsState()
+    val equipments by equipmentViewModel.equipments.collectAsState()
+    val units by equipmentViewModel.units.collectAsState()
+    val rentals by rentalViewModel.rentals.collectAsState()
+    val availableUnits by rentalViewModel.availableUnits.collectAsState()
+
+    var editingEquipment by remember { mutableStateOf<EquipmentDto?>(null) }
+
+    val startDestination = if (authState.isAuthenticated) "equipments" else "login"
+
+    LaunchedEffect(authState.isAuthenticated) {
+        if (authState.isAuthenticated) {
+            equipmentViewModel.loadEquipments()
+            navController.navigate("equipments") {
+                popUpTo("login") { inclusive = true }
+            }
+        }
+    }
+}
