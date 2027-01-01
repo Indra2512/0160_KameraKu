@@ -14,6 +14,7 @@ import ui.screens.EquipmentFormScreen
 import ui.screens.EquipmentListScreen
 import ui.screens.LoginScreen
 import ui.screens.RegisterScreen
+import ui.screens.RentalListScreen
 import ui.screens.UnitListScreen
 import viewmodel.AuthViewModel
 import viewmodel.EquipmentViewModel
@@ -107,6 +108,18 @@ fun KameraKuNavGraph(
                 units = units,
                 onAddUnit = { eqId, code, status, note -> equipmentViewModel.addUnit(eqId, code, status, note) },
                 onUpdateUnit = { unit, status, note -> equipmentViewModel.updateUnit(unit, status, note) },
+                onBack = { navController.popBackStack() }
+            )
+        }
+        composable("rentals") {
+            RentalListScreen(
+                rentals = rentals,
+                onSearch = { rentalViewModel.loadRentals(it) },
+                onCreateClick = {
+                    rentalViewModel.loadAvailableUnits()
+                    navController.navigate("rental_form")
+                },
+                onReturnRental = { rental, cond -> rentalViewModel.returnRental(rental, cond) },
                 onBack = { navController.popBackStack() }
             )
         }
