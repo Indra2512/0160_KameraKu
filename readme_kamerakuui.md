@@ -4,7 +4,7 @@
 
 | | |
 | :--- | :--- |
-| **Nama Lengkap** | M.Indra Ardian ** |
+| **Nama Lengkap** | M.Indra Ardian Saputra ** |
 | **NIM** | *(20240140160)* |
 | **Kelas** | *(D)* |
 | **Mata Kuliah** |Pemrograman Aplikasi Mobile (PAM) |
