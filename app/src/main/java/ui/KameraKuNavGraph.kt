@@ -10,6 +10,7 @@ import androidx.compose.runtime.setValue
 import androidx.navigation.NavHost
 import androidx.navigation.compose.rememberNavController
 import data.model.EquipmentDto
+import ui.screens.EquipmentListScreen
 import ui.screens.LoginScreen
 import ui.screens.RegisterScreen
 import viewmodel.AuthViewModel
@@ -60,5 +61,31 @@ fun KameraKuNavGraph(
                 onBackToLogin = { navController.popBackStack() }
             )
         }
+        composable("equipments") {
+            EquipmentListScreen(
+                equipments = equipments,
+                onSearch = { equipmentViewModel.loadEquipments(it) },
+                onAddClick = {
+                    editingEquipment = null
+                    navController.navigate("equipment_form")
+                },
+                onEditClick = {
+                    editingEquipment = it
+                    navController.navigate("equipment_form")
+                },
+                onDeleteClick = { equipmentViewModel.deleteEquipment(it) },
+                onGoUnits = {
+                    equipmentViewModel.loadUnits()
+                    navController.navigate("units")
+                },
+                onGoRentals = {
+                    rentalViewModel.loadRentals()
+                    navController.navigate("rentals")
+                },
+                onLogout = {
+                    authViewModel.logout()
+                    navController.navigate("login") { popUpTo(0) { inclusive = true } }
+                }
+            )
     }
 }
