@@ -11,6 +11,7 @@ import androidx.navigation.NavHost
 import androidx.navigation.compose.rememberNavController
 import data.model.EquipmentDto
 import ui.screens.LoginScreen
+import ui.screens.RegisterScreen
 import viewmodel.AuthViewModel
 import viewmodel.EquipmentViewModel
 import viewmodel.RentalViewModel
@@ -48,6 +49,15 @@ fun KameraKuNavGraph(
                 error = authState.error,
                 onLogin = { email, pass -> authViewModel.login(email, pass) },
                 onNavigateRegister = { navController.navigate("register") }
+            )
+        }
+        composable("register") {
+            RegisterScreen(
+                isLoading = authState.isLoading,
+                message = authState.message,
+                error = authState.error,
+                onRegister = { name, email, pass -> authViewModel.register(name, email, pass) },
+                onBackToLogin = { navController.popBackStack() }
             )
         }
     }
