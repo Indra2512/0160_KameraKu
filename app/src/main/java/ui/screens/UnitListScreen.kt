@@ -42,7 +42,7 @@ fun UnitListScreen(
             Text("Unit Fisik & Perawatan", style = MaterialTheme.typography.titleLarge)
             TextButton(onClick = onBack) { Text("Kembali") }
         }
-        OutlinedTextField(value = code, onValueChange = { code = it }, label = { Text("Kode Unit (mis. CAM-01)") }, Modifier.fillMaxWidth())
+        OutlinedTextField(value = code, onValueChange = { code = it }, label = { Text("Kode Unit (mis. CAM-01)") }, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(value = note, onValueChange = { note = it }, label = { Text("Catatan Kondisi / Perawatan") }, modifier = Modifier.fillMaxWidth())
         Button(onClick = {
             if (code.isNotBlank()) {
