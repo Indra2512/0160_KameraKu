@@ -4,10 +4,10 @@
 
 | | |
 | :--- | :--- |
-| **Nama Lengkap** | Indra Ardian *(sesuaikan jika perlu)* |
-| **NIM** | *(Isi NIM kamu)* |
-| **Kelas** | *(Isi Kelas kamu)* |
-| **Mata Kuliah** | Pemrograman Aplikasi Mobile (PAM) |
+| **Nama Lengkap** | M.Indra Ardian ** |
+| **NIM** | *(20240140160)* |
+| **Kelas** | *(D)* |
+| **Mata Kuliah** |Pemrograman Aplikasi Mobile (PAM) |
 | **Program Studi** | Teknologi Informasi, Fakultas Teknik, UMY |
 
 ---
@@ -40,21 +40,15 @@ Proyek ini dibagi menjadi dua repository terpisah:
 
 ---
 
-## 4. Dokumen Proyek
-
-* *(Tambahkan tautan dokumen SRS / ERD / Dokumentasi API jika ada)*
-
----
-
-## 5. Progress Mingguan (Weekly Progress)
+## 4. Progress Mingguan (Weekly Progress)
 
 ### 🗓️ Minggu ke-1
 
-Belum ada progres. *(Silakan sesuaikan tanggal dan detail jika ada)*
+Belum ada progres. *(24 November 2026)*
 
 ### 🗓️ Minggu ke-2
 
-*(Sesuaikan tanggal — contoh: November 2026)*
+*(14 December 2026)*
 
 * **Aktivitas:** Perancangan kebutuhan sistem, struktur arsitektur 2 repository (Backend Express.js + PostgreSQL dan Android Kotlin Jetpack Compose), serta skema entitas utama (Admin, Alat, Unit, Sewa).
 * **Output:** Rancangan arsitektur dan basis data KameraKu.
@@ -62,7 +56,7 @@ Belum ada progres. *(Silakan sesuaikan tanggal dan detail jika ada)*
 
 ### 🗓️ Minggu ke-3
 
-*(Sesuaikan tanggal — contoh: Desember 2026)*
+*(27 Desember 2026)*
 
 * **Aktivitas (Backend):** Pengembangan REST API **KameraKu** menggunakan Express.js dan PostgreSQL mencakup `config/database.js`, `models`, `controllers`, `services`, `validations`, `middlewares` (JWT auth & validasi), dan `routes` (`auth`, `equipment`, `rental`).
 * **Output:** Server REST API berjalan lokal pada `http://localhost:3000` dan terhubung ke PostgreSQL.
@@ -70,7 +64,7 @@ Belum ada progres. *(Silakan sesuaikan tanggal dan detail jika ada)*
 
 ### 🗓️ Minggu ke-4
 
-**Minggu, 27 Desember 2026**
+**Minggu, 27-31 Desember 2026**
 
 * **Aktivitas (Android):** Penyusunan proyek **KameraKuUI** dengan Jetpack Compose + MVVM mencakup:
   * Konfigurasi jaringan (`APIClient.kt`, `KameraKuApiService.kt`, `AndroidManifest.xml`, dan `res/xml/network_security_config.xml`).
@@ -94,7 +88,7 @@ Belum ada progres. *(Silakan sesuaikan tanggal dan detail jika ada)*
 
 ---
 
-## 6. Cara Menjalankan Proyek (Lokal)
+## 5. Cara Menjalankan Proyek (Lokal)
 
 1. **Jalankan Backend (`KameraKu`):**
    ```bash
