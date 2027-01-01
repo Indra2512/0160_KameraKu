@@ -44,7 +44,12 @@ fun RentalListScreen(
                 Text("#${r.id} ${r.customerName} (${r.status})", style = MaterialTheme.typography.titleMedium)
                 Text("Periode: ${r.startDate} s.d ${r.endDate}")
                 Text("Unit: ${r.items.joinToString { it.unitCode ?: it.unitId.toString()}}")
-                if (r.status == "ACTIVE")
+                if (r.status == "ACTIVE") {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        TextButton(onClick = { onReturnRental(r, "GOOD") }) { Text("Kembalikan (GOOD)") }
+                        TextButton(onClick = { onReturnRental(r, "NEEDS_MAINTENANCE") }) { Text("Perlu Servis") }
+                    }
+                }
             }
         }
     }
