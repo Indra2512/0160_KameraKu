@@ -4,6 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -20,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import data.model.RentalDto
 import org.w3c.dom.Text
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RentalListScreen(
     rentals: List<RentalDto>,
@@ -40,14 +44,18 @@ fun RentalListScreen(
         floatingActionButton = { FloatingActionButton(onClick = onCreateClick)  { Text("+") } }
     ) { padding ->
         Column(Modifier.padding(padding).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("#${r.id} ${r.customerName} (${r.status})", style = MaterialTheme.typography.titleMedium)
-                Text("Periode: ${r.startDate} s.d ${r.endDate}")
-                Text("Unit: ${r.items.joinToString { it.unitCode ?: it.unitId.toString()}}")
-                if (r.status == "ACTIVE") {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        TextButton(onClick = { onReturnRental(r, "GOOD") }) { Text("Kembalikan (GOOD)") }
-                        TextButton(onClick = { onReturnRental(r, "NEEDS_MAINTENANCE") }) { Text("Perlu Servis") }
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(rentals, key = { it.id }) { r ->
+                    Column {
+                        Text("#${r.id} ${r.customerName} (${r.status})", style = MaterialTheme.typography.titleMedium)
+                        Text("Periode: ${r.startDate} s.d ${r.endDate}")
+                        Text("Unit: ${r.items.joinToString { it.unitCode ?: it.unitId.toString()}}")
+                        if (r.status == "ACTIVE") {
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                TextButton(onClick = { onReturnRental(r, "GOOD") }) { Text("Kembalikan (GOOD)") }
+                                TextButton(onClick = { onReturnRental(r, "NEEDS_MAINTENANCE") }) { Text("Perlu Servis") }
+                            }
+                        }
                     }
                 }
             }
