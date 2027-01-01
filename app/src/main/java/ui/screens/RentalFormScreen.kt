@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -42,5 +43,20 @@ fun RentalFormScreen(
         OutlinedTextField(value = endDate, onValueChange = { endDate = it }, label = { Text("Tanggal Selesai (YYYY-MM-DD)") }, modifier = Modifier.fillMaxWidth())
         OutlinedTextField(value = notes, onValueChange = { notes = it }, label = { Text("Catatan") }, modifier = Modifier.fillMaxWidth())
 
-        
+        Text("Pilih Unit (AVAILABLE):")
+        LazyColumn(Modifier.weight(1f)) {
+            items(availableUnits, key = { it.id }) { unit ->
+                val checked = unit.id in selectedIds
+                Row(Modifier.fillMaxWidth().padding(vertical = 2.dp)) {
+                    Checkbox(
+                        checked = checked,
+                        onCheckedChange = {
+                            if (it) selectedIds.add(unit.id) else selectedIds.remove(unit.id)
+                        }
+                    )
+                    Text("${unit.unitCode} - ${unit.equipmentName ?: ""}", modifier = Modifier.padding(top = 12.dp))
+                }
+            }
+        }
+
 }
