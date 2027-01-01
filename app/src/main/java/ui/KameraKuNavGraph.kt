@@ -7,13 +7,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.navigation.NavHost
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import data.model.EquipmentDto
 import ui.screens.EquipmentFormScreen
 import ui.screens.EquipmentListScreen
 import ui.screens.LoginScreen
 import ui.screens.RegisterScreen
+import ui.screens.RentalFormScreen
 import ui.screens.RentalListScreen
 import ui.screens.UnitListScreen
 import viewmodel.AuthViewModel
@@ -47,7 +49,7 @@ fun KameraKuNavGraph(
     }
 
     NavHost(navController = navController, startDestination = startDestination) {
-        composable("Login") {
+        composable("login") {
             LoginScreen(
                 isLoading = authState.isLoading,
                 error = authState.error,
@@ -121,6 +123,17 @@ fun KameraKuNavGraph(
                 },
                 onReturnRental = { rental, cond -> rentalViewModel.returnRental(rental, cond) },
                 onBack = { navController.popBackStack() }
+            )
+        }
+        composable("rental_form") {
+            RentalFormScreen(
+                availableUnits = availableUnits,
+                onSubmit = { name, phone, start, end, notes, ids ->
+                    rentalViewModel.createRental(name, phone, start, end, notes, ids) {
+                        navController.popBackStack()
+                    }
+                },
+                onCancel = { navController.popBackStack() }
             )
         }
     }
