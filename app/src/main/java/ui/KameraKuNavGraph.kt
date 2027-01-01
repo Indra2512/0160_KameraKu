@@ -7,8 +7,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.navigation.NavHost
 import androidx.navigation.compose.rememberNavController
 import data.model.EquipmentDto
+import ui.screens.LoginScreen
 import viewmodel.AuthViewModel
 import viewmodel.EquipmentViewModel
 import viewmodel.RentalViewModel
@@ -36,6 +38,17 @@ fun KameraKuNavGraph(
             navController.navigate("equipments") {
                 popUpTo("login") { inclusive = true }
             }
+        }
+    }
+
+    NavHost(navController = navController, startDestination = startDestination) {
+        composable("Login") {
+            LoginScreen(
+                isLoading = authState.isLoading,
+                error = authState.error,
+                onLogin = { email, pass -> authViewModel.login(email, pass) },
+                onNavigateRegister = { navController.navigate("register") }
+            )
         }
     }
 }
