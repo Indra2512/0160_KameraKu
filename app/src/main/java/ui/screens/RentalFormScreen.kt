@@ -1,11 +1,24 @@
 package ui.screens
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import data.model.EquipmentUnitDto
 
 @Composable
@@ -20,4 +33,14 @@ fun RentalFormScreen(
     var endDate by remember { mutableStateOf("2026-12-30") }
     var notes by remember { mutableStateOf("") }
     val selectedIds = remember { mutableStateListOf<Long>() }
+
+    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("Catat Penyewaan", style = MaterialTheme.typography.headlineSmall)
+        OutlinedTextField(value = customerName, onValueChange = { customerName = it }, label = { Text("Nama Penyewa") }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = phone, onValueChange = { phone = it }, label = { Text("No. HP") }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = startDate, onValueChange = { startDate = it }, label = { Text("Tanggal Mulai (YYYY-MM-DD)") }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = endDate, onValueChange = { endDate = it }, label = { Text("Tanggal Selesai (YYYY-MM-DD)") }, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(value = notes, onValueChange = { notes = it }, label = { Text("Catatan") }, modifier = Modifier.fillMaxWidth())
+
+        
 }
